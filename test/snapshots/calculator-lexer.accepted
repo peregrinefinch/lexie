@@ -48,8 +48,8 @@ _loop(source: String, rest: BitArray, pos: Position, acc: List(Lexeme)) -> List(
       _push(source, after, acc, found, pos, _advance(pos, string.length(text), size))
     }
     // Identifiers and keywords
-    <<first:size(8), _:bits>> if (first >= 65 && first <= 90) || first == 95 || (first >= 97 && first <= 122) -> {
-      let #(after, size) = _scan_ident(rest, 0)
+    <<first:size(8), tail:bits>> if (first >= 65 && first <= 90) || first == 95 || (first >= 97 && first <= 122) -> {
+      let #(after, size) = _scan_ident(tail, 1)
       let text = _slice(source, pos.byte_offset, size)
       _push(source, after, acc, token.Ident(text), pos, _advance(pos, size, size))
     }

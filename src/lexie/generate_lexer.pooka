@@ -368,12 +368,12 @@ _ident_arm(c: Config) -> List(String) {
       }
       [
         "    // Identifiers and keywords",
-        "    <<first:size(8), _:bits>> if " + _guard(
+        "    <<first:size(8), tail:bits>> if " + _guard(
           "first",
           start,
           c.identifier.unicode
         ) + " -> {",
-        "      let #(after, size) = _scan_ident(rest, 0)",
+        "      let #(after, size) = _scan_ident(tail, 1)",
         "      let text = _slice(source, pos.byte_offset, size)",
         "      _push(source, after, acc, " + _ident_token(c) + ", pos, _advance(pos, " + columns + ", size))",
         "    }"

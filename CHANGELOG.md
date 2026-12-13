@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Consume the first byte of an identifier when it is allowed only at the start.
+
 ## 1.1.0
 
 - Run the generated lexer tests with Poke and Pooka stdlib 0.4.1.

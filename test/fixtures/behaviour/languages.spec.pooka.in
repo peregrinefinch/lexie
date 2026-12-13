@@ -62,3 +62,16 @@ test "Lisp: symbols full of punctuation, and comments left out" {
     lisp.End()
   ])
 }
+
+test "Lisp: identifier starters need not be continuation characters" {
+  let tokens = list.map(lisp_lexer.lex("& &rest a&b"), fn(l: lisp.Lexeme) {
+    l.token
+  })
+  should.equal(tokens, [
+    lisp.Symbol("&"),
+    lisp.Symbol("&rest"),
+    lisp.Symbol("a"),
+    lisp.Symbol("&b"),
+    lisp.End()
+  ])
+}
