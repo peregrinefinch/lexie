@@ -231,6 +231,11 @@ Set `location-info = false` for `List(Token)` instead. The generated
 of that switch. The final token is always `End`; unexpected input is represented
 by `Unexpected(text)`, which may be renamed with `[errors] token = "Invalid"`.
 
+`token.describe(value)` gives a token's kind and its text as a pair, such as
+`#("Ident", "answer")` or `#("Plus", "+")`; `End` gives an empty text. A parser
+can match on the kind without knowing every token class, which is how Parsie
+reads Lexie's tokens.
+
 ## Highlighting
 
 ```toml

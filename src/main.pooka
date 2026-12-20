@@ -289,7 +289,7 @@ _init(config_path: String) -> Result(String, String) {
               _file_action(
                 file.write(
                   config_path,
-                  string.join(_starter(project + "/syntax"), "\n") + "\n"
+                  string.join(_starter(project + "/lexer"), "\n") + "\n"
                 ),
                 "write specification"
               )?

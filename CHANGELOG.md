@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-12-20
+
+- Generated token modules have `describe(value)`, which gives a token's kind and text as a pair, such as `#("Ident", "answer")`. Parsers can read tokens without knowing every token class.
+- `lexie init` generates into a `lexer` folder, such as `src/demo/lexer/`, rather than `syntax`.
+
 ## 1.2.0
 
 - Consume the first byte of an identifier when it is allowed only at the start.
