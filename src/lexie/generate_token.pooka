@@ -21,6 +21,22 @@ source(c: Config) -> String {
     "",
     []
   )
+  let descriptions = list.map(token.definitions(c), fn(d: TokenDef) {
+    match d.payload {
+      True -> "    " + d.name + "(text) -> #(" + emit.literal(d.name) + ", text)"
+      False -> {
+        let text = match d.kind {
+          token.Keyword(text) | token.Literal(text) | token.Operator(text) | token.Punctuation(
+            text
+          ) -> text
+          _ -> ""
+        }
+        "    " + d.name + "() -> #(" + emit.literal(d.name) + ", " + emit.literal(
+          text
+        ) + ")"
+      }
+    }
+  })
   emit.lines(
     list.concat(
       [
@@ -32,12 +48,23 @@ source(c: Config) -> String {
         "/// One token.",
         "class Token {}"
       ],
-      list.concat(classes, [
-        "",
-        "/// A token, with the span of source it was lexed from.",
-        "class Lexeme(token: Token, span: Span)",
-        ""
-      ])
+      list.concat(
+        classes,
+        [
+          "",
+          "/// A token, with the span of source it was lexed from.",
+          "class Lexeme(token: Token, span: Span)",
+          "",
+          "/// Return the grammar kind and original token payload.",
+          "describe(value: Token) -> #(String, String) {",
+          "  match value {",
+          ..descriptions
+        ] |> list.concat([
+          "  }",
+          "}",
+          ""
+        ])
+      )
     )
   )
 }

@@ -48,3 +48,22 @@ class End is Token {}
 
 /// A token, with the span of source it was lexed from.
 class Lexeme(token: Token, span: Span)
+
+/// Return the grammar kind and original token payload.
+describe(value: Token) -> #(String, String) {
+  match value {
+    Plus() -> #("Plus", "+")
+    Minus() -> #("Minus", "-")
+    Star() -> #("Star", "*")
+    Slash() -> #("Slash", "/")
+    Equal() -> #("Equal", "=")
+    EqualEqual() -> #("EqualEqual", "==")
+    LeftParen() -> #("LeftParen", "(")
+    RightParen() -> #("RightParen", ")")
+    Ident(text) -> #("Ident", text)
+    IntLiteral(text) -> #("IntLiteral", text)
+    FloatLiteral(text) -> #("FloatLiteral", text)
+    Unexpected(text) -> #("Unexpected", text)
+    End() -> #("End", "")
+  }
+}

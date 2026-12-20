@@ -31,8 +31,8 @@ After generating the modules, put this in `test/lexer.spec.pooka`:
 ```pooka
 module lexer_test
 
-import language/syntax/lexer
-import language/syntax/token
+import language/lexer/lexer
+import language/lexer/token
 import poke/should
 import pooka/list
 

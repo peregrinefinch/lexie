@@ -98,6 +98,7 @@ test "a project adds lexie, generates lexers that pass their tests, and is kept 
     let specification_path = path.join([project, ".lexie", "lexie.toml"])
     let specification = should.be_ok(file.read(specification_path))
     should.contain_text(specification, "[keywords]")
+    should.contain_text(specification, "/lexer\"")
     should.contain_text(
       should.be_ok(file.read(path.join([project, ".gitignore"]))),
       "/.lexie/"
@@ -139,7 +140,7 @@ test "a project adds lexie, generates lexers that pass their tests, and is kept 
     }
 
     // A file of your own where the lexer would go is left alone.
-    let folder = path.join([project, "src", "generated", "demo", "syntax"])
+    let folder = path.join([project, "src", "generated", "demo", "lexer"])
     let _ = should.be_ok(file.create_directories(folder))
     let mine = path.join([folder, "lexer.pooka"])
     let _ = should.be_ok(file.write(mine, "module lexer\n"))
